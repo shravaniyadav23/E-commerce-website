@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaCart India - Online Shopping for Mobiles, Electronics, Fashion & More</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+  <!-- Top Navigation Header (Amazon/Flipkart Style) -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo"><i class="fa-solid fa-bag-shopping"></i> NovaCart<span>.in</span></a>
+      
+      <div class="search-bar">
+        <input type="text" id="search-input" placeholder="Search for Mobiles, Laptops, Fashion, Watches, Groceries...">
+        <button id="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+      </div>
+
+      <div class="nav-actions">
+        <div class="user-profile" id="user-profile">
+          <img id="user-avatar" src="https://ui-avatars.com/api/?name=Guest&background=334155&color=fff" alt="User">
+          <div class="user-text">
+            <small>Hello,</small>
+            <span id="user-display">Guest</span>
+          </div>
+        </div>
+        <button id="open-auth-modal-btn" class="btn-auth">Login / Sign Up</button>
+        <button id="sign-out-btn" class="btn-signout" style="display: none;">Sign Out</button>
+        <button id="cart-toggle-btn" class="btn-cart">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span class="cart-label">Cart</span>
+          <span id="cart-count" class="badge">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Category Sub-Navbar -->
+    <div class="sub-navbar">
+      <div class="sub-nav-container" id="category-filters">
+        <button class="filter-btn active" data-category="All"><i class="fa-solid fa-border-all"></i> All Products</button>
+        <button class="filter-btn" data-category="Mobiles"><i class="fa-solid fa-mobile-screen-button"></i> Mobiles & Tablets</button>
+        <button class="filter-btn" data-category="Electronics"><i class="fa-solid fa-laptop"></i> Electronics & Laptops</button>
+        <button class="filter-btn" data-category="Fashion"><i class="fa-solid fa-shirt"></i> Fashion & Footwear</button>
+        <button class="filter-btn" data-category="Accessories"><i class="fa-solid fa-clock"></i> Watches & Accessories</button>
+        <button class="filter-btn" data-category="Home"><i class="fa-solid fa-couch"></i> Home & Kitchen</button>
+        <button class="filter-btn" data-category="Appliances"><i class="fa-solid fa-tv"></i> TV & Appliances</button>
+        <button class="filter-btn" data-category="Beauty"><i class="fa-solid fa-spray-can-sparkles"></i> Beauty & Grooming</button>
+        <button class="filter-btn" data-category="Sports"><i class="fa-solid fa-dumbbell"></i> Sports & Fitness</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-tag">GREAT INDIAN MEGA SALE • UP TO 60% OFF</span>
+      <h1>India's Favorite Destination for Everything</h1>
+      <p>Top smartphones, laptops, trendy fashion, home appliances & daily essentials with Free Delivery and Cash on Delivery.</p>
+      <a href="#products-section" class="btn-primary">Shop Today's Deals</a>
+    </div>
+  </section>
+
+  <!-- Deals & Product Catalog Section -->
+  <section id="products-section" class="container">
+    <div class="section-header">
+      <div>
+        <h2 id="current-category-title">All Products</h2>
+        <p class="subtitle-count">Showing <span id="product-count">0</span> best-selling items</p>
+      </div>
+      <div class="controls-group">
+        <select id="sort-select" class="sort-select">
+          <option value="default">Sort By: Popularity</option>
+          <option value="low-high">Price: Low to High</option>
+          <option value="high-low">Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="products-grid" class="product-grid"></div>
+  </section>
+
+  <!-- Sliding Shopping Cart Drawer -->
+  <div id="cart-overlay" class="cart-overlay"></div>
+  <aside id="cart-drawer" class="cart-drawer">
+    <div class="cart-header">
+      <h3><i class="fa-solid fa-cart-shopping"></i> My Shopping Cart</h3>
+      <button id="close-cart-btn" class="close-btn">&times;</button>
+    </div>
+    
+    <div id="cart-items-container" class="cart-items">
+      <p class="empty-cart-msg">Your cart is currently empty.</p>
+    </div>
+
+    <div class="cart-footer">
+      <div class="cart-summary-row">
+        <span>Item Total:</span>
+        <span>&#8377;<span id="cart-subtotal">0</span></span>
+      </div>
+      <div class="cart-summary-row">
+        <span>Delivery Charges:</span>
+        <span class="free-shipping">FREE</span>
+      </div>
+      <div class="cart-summary-row total-row">
+        <span>Total Payable:</span>
+        <span>&#8377;<span id="cart-total">0</span></span>
+      </div>
+      <button id="checkout-btn" class="btn-checkout">Proceed to Buy & Payment</button>
+    </div>
+  </aside>
+
+  <!-- Authentication Modal (Google + Email/Password Login & Register) -->
+  <div id="auth-modal" class="modal">
+    <div class="modal-content auth-modal-box">
+      <span id="close-auth-modal" class="close-modal">&times;</span>
+      <h2 id="auth-modal-title">Welcome to NovaCart.in</h2>
+      <p class="auth-subtitle">Sign in for personalized deals, order tracking & fast checkout</p>
+
+      <button id="google-login-btn" class="btn-google">
+        <i class="fa-brands fa-google"></i> Continue with Google
+      </button>
+
+      <div class="divider"><span>OR</span></div>
+
+      <div class="auth-tabs">
+        <button id="tab-login" class="auth-tab active">Login</button>
+        <button id="tab-signup" class="auth-tab">Create Account</button>
+      </div>
+
+      <form id="email-auth-form">
+        <div id="name-field-group" class="form-group" style="display: none;">
+          <label>Full Name</label>
+          <input type="text" id="auth-name" placeholder="Enter your full name">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="auth-email" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="auth-password" placeholder="Minimum 6 characters" required>
+        </div>
+        <p id="auth-error-msg" class="error-text"></p>
+        <button type="submit" id="email-submit-btn" class="btn-primary full-width">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Checkout & Payment Options Modal -->
+  <div id="checkout-modal" class="modal">
+    <div class="modal-content checkout-modal-box">
+      <span id="close-checkout-modal" class="close-modal">&times;</span>
+      <div id="checkout-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">Action completed!</div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div>
+        <h4>NovaCart.in</h4>
+        <p>India's trusted online shopping store for Mobiles, Electronics, Fashion, Home & Appliances.</p>
+      </div>
+      <div>
+        <h4>Customer Service</h4>
+        <ul>
+          <li><a href="#">Track Your Order</a></li>
+          <li><a href="#">7-Day Easy Replacement</a></li>
+          <li><a href="#">24x7 Customer Support</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>100% Secure Payments</h4>
+        <p>Cash on Delivery (COD), Google Pay, PhonePe, Paytm UPI, Credit/Debit Cards & Net Banking</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 NovaCart.in E-Commerce Store. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
